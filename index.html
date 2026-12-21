@@ -109,6 +109,17 @@ h2{font-size:clamp(2rem,5vw,3.4rem)}
 .card p{font-size:1rem}
 .card.txt{background:linear-gradient(145deg,#0f3350,#0e2a44);display:flex;align-items:flex-end;min-height:260px}
 .card.txt .tx svg{display:block;width:46px;height:46px;stroke:var(--cyan);fill:none;stroke-width:1.6;margin-bottom:14px}
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.bt{position:relative;margin:0;border-radius:24px;overflow:hidden;min-height:340px;background:#0e2a44;opacity:0;transform:translateY(50px) scale(.97);transition:opacity .9s var(--ease),transform .9s var(--ease);box-shadow:0 30px 60px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07)}
+.bt.in{opacity:1;transform:none}
+.bt.big{grid-column:1/-1;min-height:560px}.bt.wide{grid-column:1/-1;min-height:440px}
+.bt img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;will-change:transform;transition:filter .6s}
+.bt:hover img{filter:saturate(1.12) contrast(1.04)}
+.bt:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,22,38,.88),rgba(7,22,38,0) 55%)}
+.bt figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 32px;z-index:2}
+.bt .k{font-family:var(--disp);color:var(--amber);font-weight:600;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase}
+.bt h3{color:#fff;font-size:1.6rem;margin:6px 0 4px}.bt p{font-size:1rem;color:#dbe8f1;max-width:520px}
+@media(max-width:820px){.bento{grid-template-columns:1fr}.bt.big{min-height:420px}.bt.wide{min-height:340px}}
 .src{margin-top:34px;font-size:.9rem;color:#8fa6b8}
 .src a{color:var(--cyan);border-bottom:1px solid currentColor}
 @media(max-width:820px){.grid{grid-template-columns:1fr}.tl{padding-left:70px}.chap .num{left:-70px;width:52px;height:52px}.tl:before,.tl .fill{left:24px}}
@@ -180,11 +191,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section class="jobs" id="jobs"><div class="wrap">
   <div class="head"><p class="eyebrow">Recent jobs</p><h2>Real work, straight from the job.</h2></div>
-  <div class="grid">
-    <article class="card"><div class="ph"><img loading="lazy" src="img/real-fence-2.jpg" alt="New concrete posts and a solid fence panel run installed by C.J.M" data-par="0.12"></div><div class="tx"><span class="k">Fencing</span><h3>Four posts out, four posts in</h3><p>Broken fence posts and a fallen panel. Four concrete posts dug out, four new ones set, panels fixed back into a solid fence, and a good clean down.</p></div></article>
-    <article class="card"><div class="ph"><img loading="lazy" src="img/real-shower.jpg" alt="New walk-in shower with a tray, glass screen and grey wall panels fitted by C.J.M" data-par="0.12" style="object-position:center 72%"></div><div class="tx"><span class="k">Bathrooms</span><h3>New shower, tray and screen</h3><p>A shower enclosure fitted with a new tray, glass screen and grey wall panels, finished clean.</p></div></article>
-    <article class="card txt"><div class="tx"><svg viewBox="0 0 48 48"><path d="M8 40V18l16-10 16 10v22M18 40V26h12v14"/></svg><span class="k">Refurbishment</span><h3>Pub toilet refurbishments</h3><p>A full toilet refurbishment programme for a local pub, going along smoothly.</p></div></article>
-    <article class="card txt"><div class="tx"><svg viewBox="0 0 48 48"><path d="M6 40h36M12 40V20h24v20M18 20v-8h12v8"/></svg><span class="k">Property maintenance</span><h3>Quick, clean, no fuss</h3><p>Repairs and upkeep for homes and landlords across Coventry, big jobs and small.</p></div></article>
+  <div class="bento">
+    <figure class="bt big"><img loading="lazy" src="img/real-bar.jpg" alt="Outdoor garden bar and seating area with a vinyl-record pergola, planting and a red parasol" data-par="0.1"><figcaption><span class="k">Outdoor spaces</span><h3>Garden bar and seating area</h3><p>Pergola, planting and seating, built to be lived in.</p></figcaption></figure>
+    <figure class="bt"><img loading="lazy" src="img/real-fence-2.jpg" alt="New concrete posts and a solid fence panel run installed by C.J.M" data-par="0.1"><figcaption><span class="k">Fencing</span><h3>Four posts out, four posts in</h3></figcaption></figure>
+    <figure class="bt"><img loading="lazy" src="img/real-garden.jpg" alt="Solid black fence beside a new artificial lawn" data-par="0.1"><figcaption><span class="k">Finished garden</span><h3>Solid fence, fresh turf</h3></figcaption></figure>
+    <figure class="bt wide"><img loading="lazy" src="img/real-shower.jpg" alt="New walk-in shower with a tray, glass screen and grey wall panels fitted by C.J.M" data-par="0.1" style="object-position:center 72%"><figcaption><span class="k">Bathrooms</span><h3>New shower, tray and screen</h3><p>Fitted with a new tray, glass screen and grey wall panels, finished clean.</p></figcaption></figure>
   </div>
   <p class="src">Straight from our own posts. See more on <a href="https://www.facebook.com/Cjmbuilding" rel="noopener" target="_blank">Facebook @Cjmbuilding</a>.</p>
 </div></section>
@@ -231,7 +242,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <script>
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
-document.querySelectorAll('.chap,.card,.pill,.chips').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('pill')||el.classList.contains('card'))?((i%3)*80)+'ms':'';io.observe(el)});
+document.querySelectorAll('.chap,.card,.bt,.pill,.chips').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('pill')||el.classList.contains('card'))?((i%3)*80)+'ms':'';io.observe(el)});
 const prog=document.getElementById('prog'),nav=document.querySelector('.nav'),fab=document.getElementById('fab'),fill=document.getElementById('fill'),tl=document.querySelector('.tl');
 const par=[...document.querySelectorAll('[data-par]')];
 let tick=false;
